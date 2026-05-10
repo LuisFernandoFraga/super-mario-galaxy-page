@@ -1,0 +1,279 @@
+/* Personagens — composição livre (tokens + DESIGN.md / docs/personagens-section-spec.md) */
+
+.personagens-section {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding-block: clamp(var(--space-10), 6vw, var(--space-20))
+    clamp(var(--space-6), 4vw, var(--space-12));
+  padding-inline: var(--space-hero-pad);
+  overflow: clip;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(
+      ellipse 95% 70% at 50% 38%,
+      color-mix(in srgb, var(--cosmic-purple) 26%, transparent) 0%,
+      transparent 62%
+    ),
+    var(--gradient-star-field),
+    linear-gradient(
+      180deg,
+      var(--bg-deep) 0%,
+      var(--bg-mid) 45%,
+      var(--bg-deep) 100%
+    );
+  border-top: var(--space-px) solid
+    color-mix(in srgb, var(--cosmic-purple) 38%, transparent);
+  border-bottom: var(--space-px) solid var(--border-subtle);
+}
+
+.personagens-section__inner {
+  position: relative;
+  z-index: 2;
+  max-width: min(760px, 92vw);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.personagens-section__particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.personagens-section__particles canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.personagens-section__header {
+  text-align: center;
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-2);
+}
+
+.personagens-section__overline {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-overline);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+  color: var(--accent-star);
+}
+
+.personagens-section__title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-h2), 1rem + 2.8vw, var(--text-h1));
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+.personagens-section__subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.personagens-section__stage {
+  position: relative;
+  width: min(100%, clamp(560px, 57vw, 760px));
+  isolation: isolate;
+  min-height: clamp(440px, 64vh, 580px);
+  margin: 0 auto;
+}
+
+.personagens-section__character {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--pers-img-w, clamp(96px, 14vw, 180px));
+  max-width: calc(100% - var(--space-8));
+  pointer-events: none;
+}
+
+.personagens-section__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.personagens-section__label {
+  display: block;
+  margin-top: var(--space-2);
+  padding-inline: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-none);
+  text-align: center;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+/* Escalas e lugares — desktop livre */
+
+.personagens-section__character--mario {
+  --pers-img-w: clamp(142px, 17vw, 186px);
+  top: 4%;
+  left: 14%;
+  z-index: 5;
+  animation-delay: calc(var(--stagger-base) * 1);
+}
+
+.personagens-section__character--peach {
+  --pers-img-w: clamp(82px, 9vw, 112px);
+  left: 39%;
+  top: 30%;
+  z-index: 2;
+}
+
+.personagens-section__character--luigi {
+  --pers-img-w: clamp(124px, 15vw, 174px);
+  top: 9%;
+  right: 14%;
+  z-index: 4;
+  animation-name: personagem-reveal-luigi;
+  animation-delay: calc(var(--stagger-base) * 2);
+}
+
+.personagens-section__character--rosalina {
+  --pers-img-w: clamp(112px, 13vw, 150px);
+  top: 42%;
+  right: 18%;
+  z-index: 6;
+  animation-delay: calc(var(--stagger-base) * 4);
+}
+
+.personagens-section__character--yoshi {
+  --pers-img-w: clamp(160px, 20vw, 224px);
+  top: 58%;
+  left: 11%;
+  z-index: 7;
+  animation-delay: calc(var(--stagger-base) * 5);
+}
+
+.personagens-section__character--bowser-jr {
+  --pers-img-w: clamp(106px, 13vw, 142px);
+  top: 69%;
+  left: 58%;
+  z-index: 2;
+  transform: translateX(-50%);
+  animation-delay: calc(var(--stagger-base) * 6);
+}
+
+@media (max-width: 991px) {
+  .personagens-section__stage {
+    width: min(100%, 560px);
+    min-height: clamp(430px, 57vh, 500px);
+  }
+
+  .personagens-section__character--mario {
+    left: 17%;
+    top: 0;
+    max-width: clamp(150px, 20vw, 180px);
+  }
+
+  .personagens-section__character--peach {
+    left: 40%;
+    top: 26%;
+    max-width: clamp(88px, 12vw, 118px);
+  }
+
+  .personagens-section__character--luigi {
+    right: 8%;
+    top: 8%;
+    max-width: clamp(145px, 18vw, 174px);
+  }
+
+  .personagens-section__character--rosalina {
+    right: 11%;
+    top: 39%;
+    max-width: clamp(102px, 13vw, 132px);
+  }
+
+  .personagens-section__character--yoshi {
+    left: 19%;
+    top: 56%;
+    max-width: clamp(165px, 22vw, 210px);
+  }
+
+  .personagens-section__character--bowser-jr {
+    right: 25%;
+    top: 66%;
+    max-width: clamp(108px, 14vw, 128px);
+  }
+}
+
+@media (max-width: 767px) {
+  .personagens-section {
+    padding-inline: clamp(var(--space-4), 5vw, var(--space-8));
+  }
+
+  .personagens-section__stage {
+    min-height: clamp(820px, 118vh, 1080px);
+    margin-bottom: var(--space-8);
+  }
+
+  .personagens-section__character {
+    max-width: min(48vw, 200px);
+  }
+
+  /* Coluna livre: ainda assimétrico, sem grid nem fila única centrada */
+
+  .personagens-section__character--mario {
+    left: 8%;
+    top: 2%;
+    max-width: min(44vw, 168px);
+  }
+
+  .personagens-section__character--peach {
+    left: 42%;
+    top: 14%;
+    max-width: min(36vw, 124px);
+  }
+
+  .personagens-section__character--luigi {
+    right: 6%;
+    top: 26%;
+    max-width: min(40vw, 150px);
+  }
+
+  .personagens-section__character--rosalina {
+    right: 24%;
+    top: 42%;
+    max-width: min(34vw, 118px);
+  }
+
+  .personagens-section__character--yoshi {
+    left: 4%;
+    top: auto;
+    bottom: 28%;
+    max-width: min(52vw, 200px);
+  }
+
+  .personagens-section__character--bowser-jr {
+    right: 10%;
+    top: auto;
+    bottom: 10%;
+    max-width: min(38vw, 112px);
+  }
+}

@@ -1,0 +1,282 @@
+/* Trailers - embed oficial conforme docs/trailers-section-spec.md */
+
+.trailers-section {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding-block: clamp(var(--space-8), 5vw, var(--space-12))
+    clamp(var(--space-8), 5vw, var(--space-12));
+  padding-inline: var(--space-6);
+  overflow: clip;
+  background-color: var(--bg-mid);
+  background-image:
+    radial-gradient(
+      ellipse 58% 92% at 16% 30%,
+      color-mix(in srgb, var(--cosmic-cyan) 34%, transparent) 0%,
+      color-mix(in srgb, var(--bg-surface) 28%, transparent) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 54% 84% at 78% 26%,
+      color-mix(in srgb, var(--cosmic-rose) 32%, transparent) 0%,
+      color-mix(in srgb, var(--cosmic-purple) 24%, transparent) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 80% 44% at 50% 88%,
+      color-mix(in srgb, var(--cosmic-purple) 24%, transparent) 0%,
+      transparent 68%
+    ),
+    var(--gradient-star-field),
+    linear-gradient(
+      180deg,
+      var(--bg-mid) 0%,
+      var(--bg-surface) 48%,
+      var(--bg-deep) 100%
+    );
+  border-top: var(--space-px) solid var(--border-subtle);
+  border-bottom: var(--space-px) solid var(--border-subtle);
+}
+
+.trailers-section::after {
+  content: "TRAILERS";
+  position: absolute;
+  right: -0.06em;
+  top: 47%;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 13vw, 9rem);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-normal);
+  color: var(--text-primary);
+  opacity: 0.055;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.trailers-section__inner {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+}
+
+.trailers-section__header {
+  position: relative;
+  z-index: 2;
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.trailers-section__overline {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-body);
+  font-size: clamp(0.5rem, 0.48rem + 0.18vw, var(--text-overline));
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+  color: var(--accent-star);
+}
+
+.trailers-section__title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.08rem + 1.65vw, 2.2rem);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+.trailers-section__subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.56rem, 0.52rem + 0.18vw, var(--text-caption));
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.trailers-section__carousel {
+  position: relative;
+  z-index: 2;
+  width: min(50vw);
+  margin: clamp(var(--space-4), 2.35vw, var(--space-5)) auto 0;
+}
+
+.trailers-section__viewport {
+  overflow: hidden;
+  border: var(--space-px) solid
+    color-mix(in srgb, var(--cosmic-cyan) 78%, var(--text-primary));
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 var(--space-px)
+      color-mix(in srgb, var(--accent-star) 64%, transparent),
+    0 0 var(--space-8) color-mix(in srgb, var(--cosmic-cyan) 22%, transparent),
+    inset 0 0 0 var(--space-px)
+      color-mix(in srgb, var(--cosmic-rose) 34%, transparent);
+}
+
+.trailers-section__track {
+  display: flex;
+  width: 300%;
+  transform: translateX(0);
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.trailers-section__slide {
+  flex: 0 0 calc(100% / 3);
+  aspect-ratio: 16 / 9;
+}
+
+.trailers-section__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: var(--bg-deep);
+}
+
+.trailers-section__controls {
+  display: flex;
+  width: 50vw;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.trailers-section__dots {
+  width: 5vw;
+  height: 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.trailers-section__dot {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--text-muted);
+  opacity: 0.38;
+  cursor: pointer;
+  transition:
+    var(--transition-opacity), var(--transition-transform),
+    var(--transition-color);
+}
+
+.trailers-section__dot--active {
+  width: 1.2rem;
+  height: 1.2rem;
+  background-color: var(--cosmic-cyan);
+  opacity: 1;
+  box-shadow: var(--shadow-cyan-inner);
+}
+
+.trailers-section__nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  padding: 0;
+  border: var(--space-px) solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--bg-surface) 42%, transparent);
+  box-shadow:
+    var(--shadow-xs),
+    inset 0 0 var(--space-4)
+      color-mix(in srgb, var(--cosmic-cyan) 8%, transparent);
+  cursor: pointer;
+  transition:
+    var(--transition-transform), var(--transition-shadow),
+    var(--transition-color);
+}
+
+.trailers-section__nav::before {
+  content: "";
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-top: var(--space-px) solid var(--text-primary);
+  border-right: var(--space-px) solid var(--text-primary);
+}
+
+.trailers-section__prev::before {
+  transform: translateX(var(--space-px)) rotate(225deg);
+}
+
+.trailers-section__next::before {
+  transform: translateX(calc(-1 * var(--space-px))) rotate(45deg);
+}
+
+.trailers-section__dot:hover,
+.trailers-section__nav:hover {
+  opacity: 1;
+  transform: translateY(calc(-1 * var(--space-px)));
+}
+
+.trailers-section__dot:focus-visible,
+.trailers-section__nav:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: var(--space-2);
+}
+
+.trailers-section__dot:active,
+.trailers-section__nav:active {
+  transform: translateY(var(--space-px)) scaleY(0.98);
+}
+
+@media (max-width: 767px) {
+  .trailers-section {
+    min-height: 64vh;
+    padding-block: var(--space-10);
+    padding-inline: var(--space-6);
+  }
+
+  .trailers-section__carousel {
+    width: min(84vw, 26rem);
+  }
+
+  .trailers-section__title {
+    font-size: clamp(1.75rem, 6vw + 0.8rem, 2.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trailers-section__dot,
+  .trailers-section__nav {
+    transition-duration:
+      var(--motion-reduce), var(--motion-reduce), var(--motion-reduce);
+  }
+
+  .trailers-section__dot:hover,
+  .trailers-section__dot:active,
+  .trailers-section__nav:hover,
+  .trailers-section__nav:active {
+    transform: none;
+  }
+
+  .trailers-section__track {
+    transition-duration: var(--motion-reduce);
+  }
+}

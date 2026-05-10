@@ -1,0 +1,88 @@
+/* Marquee — faixa roxa com texto em loop (tokens + DESIGN.md) */
+
+.marquee {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background-color: var(--cosmic-purple);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+.marquee__mask {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-personagens-scroll 38s var(--ease-linear) infinite;
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-4);
+  padding-inline: var(--space-6);
+  font-family: var(--font-body);
+  font-size: clamp(var(--text-caption), 0.65rem + 0.35vw, var(--text-small));
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee__chunk {
+  display: inline-block;
+}
+
+.marquee__slash {
+  display: inline-block;
+  opacity: 0.92;
+  font-weight: var(--font-weight-bold);
+  padding-inline: var(--space-1);
+}
+
+@keyframes marquee-personagens-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: var(--space-2);
+    width: 100%;
+    max-width: 100%;
+    padding-block: var(--space-4);
+    box-sizing: border-box;
+  }
+
+  .marquee__group {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    padding-inline: var(--space-4);
+  }
+
+  .marquee__group--duplicate {
+    display: none;
+  }
+}
